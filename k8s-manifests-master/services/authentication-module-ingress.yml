@@ -1,0 +1,12 @@
+# apiVersion: extensions/v1beta1
+# kind: Ingress
+# metadata:
+#   name: test-ingress
+# spec:
+#   rules:
+#   - host: auth.api.omno.ai
+#     http:
+#       paths:
+#       - backend:
+#           serviceName: authentication-module
+#           servicePort: 5001

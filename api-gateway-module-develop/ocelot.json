@@ -1,0 +1,52 @@
+﻿{
+    "ReRoutes": [
+        {
+            "DownstreamPathTemplate": "/{catchAll}",
+            "DownstreamScheme": "http",
+            "DownstreamHostAndPorts":  [
+                {
+                    "Host":  "0.0.0.0",
+                    "Port":  "31513"
+                }
+            ],
+            "UpstreamPathTemplate": "/authentication-module/{catchAll}"
+        },
+        {
+            "DownstreamPathTemplate": "/{catchAll}",
+            "DownstreamScheme": "http",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "0.0.0.0",
+                    "Port": "31514"
+                }
+            ],
+            "UpstreamPathTemplate": "/chat-module/{catchAll}"
+        },
+        {
+            "DownstreamPathTemplate": "/{catchAll}",
+            "DownstreamScheme": "http",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "0.0.0.0",
+                    "Port": "31515"
+                }
+            ],
+            "UpstreamPathTemplate": "/dispatch-module/{catchAll}"
+        },
+        {
+            "DownstreamPathTemplate": "/{catchAll}",
+            "DownstreamScheme": "http",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "0.0.0.0",
+                    "Port": "31517"
+                }
+            ],
+            "UpstreamPathTemplate": "/media-module/{catchAll}"
+        }
+
+    ],
+    "GlobalConfiguration":  {
+        "BaseUrl":  "http://0.0.0.0:5000"
+    }
+}

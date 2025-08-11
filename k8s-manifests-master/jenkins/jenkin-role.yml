@@ -1,0 +1,35 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: jenkins-crole
+rules:
+- apiGroups:
+  - apps
+  resources:
+  - deployments       
+  verbs:
+  - get
+  - watch
+  - list
+  - update
+  - patch
+  - put
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: jenkins-crb
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: jenkins-crole
+subjects:
+- kind: ServiceAccount
+  name: jenkins-101-role
+  namespace: default
+---
+
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: jenkins-101-role

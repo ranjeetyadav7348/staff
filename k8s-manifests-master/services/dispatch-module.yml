@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    keel.sh/match-tag: 'true'
+    keel.sh/policy: all
+  name: dispatch-module
+spec:
+  replicas: 2
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: dispatch-module
+  template:
+    metadata:
+      labels:
+        app: dispatch-module
+    spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: app
+                operator: In
+                values:
+                - dispatch-module
+            topologyKey: kubernetes.io/hostname    
+      containers:
+      - env:
+        - name: ConnectionString_AuthenticationDb
+          value: "Server=mssql-server-np,1433;Database=AuthenticationDB;User Id=sa;Pwd=P@kistan1"        
+        - name: DispatchSecret
+          value: "adsljhkjhadfh564asdfasdasdf123asa67sdfkjhfk45ajshd"
+        - name: AuthModuleExternalPort
+          value: "31513"  
+        - name: ChatModuleExternalPort
+          value: "31514"   
+        - name: CallsModuleExternalPort
+          value: "31518"   
+        - name: TaskModuleExternalPort
+          value: "31515"                    
+        image: reg.omno.ai/library/dispatch-module:50  
+        imagePullPolicy: Always
+        name: dispatch-module
+        ports:
+        - containerPort: 5004
+          protocol: TCP
+        resources:
+          limits:
+            cpu: 500m
+            memory: 256Mi
+          requests:
+            cpu: 250m
+            memory: 128Mi    
+        volumeMounts:
+        - mountPath: /src/logs
+          name: logs-storage           
+      volumes:
+        - name: logs-storage
+          hostPath:
+            path: /home/s3tel/Logs
+            type: Directory                     
+      dnsPolicy: ClusterFirst
+      imagePullSecrets:
+      - name: regcred
+      restartPolicy: Always

@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: call-module
+spec:
+  ports:
+  - name: http
+    port: 5007
+    protocol: TCP
+    targetPort: 5007
+  selector:
+    app: call-module
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: call-module-np
+spec:
+  ports:
+  - name: http
+    port: 5007
+    protocol: TCP
+    targetPort: 5007
+    nodePort: 31518    
+  type: NodePort  
+  selector:
+    app: call-module

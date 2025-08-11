@@ -1,0 +1,167 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp2.2</TargetFramework>
+    <AspNetCoreHostingModel>InProcess</AspNetCoreHostingModel>
+    <ApplicationIcon />
+    <OutputType>Exe</OutputType>
+    <StartupObject />
+  </PropertyGroup>
+
+  <ItemGroup>
+    
+    <PackageReference Include="Microsoft.AspNetCore.App">
+      <PrivateAssets Condition="'%(PackageReference.Version)' == ''">all</PrivateAssets>
+      <Publish Condition="'%(PackageReference.Version)' == ''">true</Publish>
+    </PackageReference>
+    <PackageReference Include="Microsoft.AspNetCore.Razor.Design" Version="2.2.0" PrivateAssets="All" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="4.0.1" />
+    <PackageReference Include="Microsoft.OpenApi" Version="1.1.4" />
+    <PackageReference Include="Microsoft.AspNetCore.Localization" Version="2.2.0" />
+    <PackageReference Include="NLog.Web.AspNetCore" Version="4.9.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Services\" />
+    <Folder Include="Models\" />
+    <Folder Include="Helpers\" />
+    <Folder Include="Models\Data\" />
+    <Folder Include="Migrations\" />
+    <Folder Include="Resources\" />
+    <Folder Include="Resources\Controllers\" />
+    <Folder Include="Resources\Models\" />
+    <Folder Include="Resources\Models\Data\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="appsettings.docker" />
+    <None Remove="Resources\SharedResources.ar" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Resources\Controllers\Users.ar.Designer.cs">
+      <DependentUpon>UsersController.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Controllers\PermissionsController.ar.Designer.cs">
+      <DependentUpon>PermissionsController.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Controllers\QuestionsController.ar.Designer.cs">
+      <DependentUpon>QuestionsController.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Controllers\ContactsController.ar.Designer.cs">
+      <DependentUpon>ContactsController.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Controllers\ChangesController.ar.Designer.cs">
+      <DependentUpon>ChangesController.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Models\Data\UserForSignup.ar.Designer.cs">
+      <DependentUpon>UserForSignup.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Condition=" '$(EnableDefaultCompileItems)' == 'true' " Update="Resources\Controllers\UsersController.ar.Designer.cs">
+      <DependentUpon>UsersController.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Models\Data\UserForLogin.ar.Designer.cs">
+      <DependentUpon>UserForLogin.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Models\Data\UserStatus.Designer.cs">
+      <DependentUpon>UserStatus.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Models\Data\UserForReset.Designer.cs">
+      <DependentUpon>UserForReset.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Models\Data\UserForForget.Designer.cs">
+      <DependentUpon>UserForForget.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Models\Data\UserForDirectChange.Designer.cs">
+      <DependentUpon>UserForDirectChange.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Models\Data\UserForChange.Designer.cs">
+      <DependentUpon>UserForChange.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Models\Data\ChangeRequest.Designer.cs">
+      <DependentUpon>ChangeRequest.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\SharedResources.ar.Designer.cs">
+      <DependentUpon>SharedResources.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Models\User.ar.Designer.cs">
+      <DependentUpon>User.ar.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\ModelBindingMessages.ar.Designer.cs">
+      <DependentUpon>ModelBindingMessages.ar.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Update="Resources\Controllers\Users.ar.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Users.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Controllers\PermissionsController.ar.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>PermissionsController.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Controllers\UsersController.ar.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>UsersController.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Controllers\QuestionsController.ar.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>QuestionsController.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Controllers\ContactsController.ar.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>ContactsController.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Controllers\ChangesController.ar.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>ChangesController.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Models\Data\UserForSignup.ar.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>UserForSignup.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Models\Data\UserForLogin.ar.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>UserForLogin.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Models\Data\UserStatus.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>UserStatus.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Models\Data\UserForReset.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>UserForReset.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Models\Data\UserForForget.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>UserForForget.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Models\Data\UserForDirectChange.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>UserForDirectChange.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Models\Data\UserForChange.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>UserForChange.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Models\Data\ChangeRequest.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>ChangeRequest.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\SharedResources.ar.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>SharedResources.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Models\User.ar.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>User.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\ModelBindingMessages.ar.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>ModelBindingMessages.ar.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Update="nlog.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+</Project>

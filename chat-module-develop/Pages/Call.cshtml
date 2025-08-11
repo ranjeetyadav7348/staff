@@ -1,0 +1,110 @@
+﻿@page
+<div class="container">
+    <div class="row">
+        <div class="col-6">
+            <div class="row">&nbsp;</div>
+            <div class="row">
+                <div class="col-2">User</div>
+                <div class="col-4"><input type="text" id="userInput" /></div>
+                <div class="col-6">
+                    <input type="button" id="selectButton" onclick="selectUser(event)" value="Select User" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-2">Message</div>
+                <div class="col-4"><input type="text" id="messageInput" /></div>
+                <div class="col-6">
+                    <input type="button" id="sendButton" value="Send Message" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-2">Message</div>
+                <div class="col-4"><input type="text" id="messageInput" /></div>
+                <div class="col-6">
+                    <input type="button" id="sendButton" value="Send Message" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-2">Private</div>
+                <div class="col-4"><input type="text" id="privateMessageInput" /></div>
+                <div class="col-6">
+                    <input type="button" id="privateSendButton" value="Send Message" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6"><input type="text" id="groupId" /></div>
+                <div class="col-6">
+                    <input type="button" id="openGroup" value="Join" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6"><input type="text" id="groupMessage" /></div>
+                <div class="col-6">
+                    <input type="button" id="sendToGroup" value="Group Message" />
+                </div>
+            </div>
+            <div class="row">&nbsp;</div>
+            <div class="row">
+                <div class="col-2">Type</div>
+                <div class="col-4"><input type="text" id="groupType" /></div>
+                <div class="col-2">Attachments</div>
+                <div class="col-4">
+                    <input type="text" id="groupAttachments" />
+                </div>
+            </div>
+            <br><br>
+            <div class="row">
+                <div class="col-6"><input type="text" id="groupData" /></div>
+                <div class="col-6">
+                    <input type="button" id="notifyGroup" value="NotifyGroup" />
+                </div>
+            </div>
+        </div>
+        <div class="col-6" id="userAccounts">
+
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12">
+        <hr />
+    </div>
+</div>
+<div class="row">
+    <div class="col-6">
+        <ul id="messagesList"></ul>
+    </div>
+</div>
+<div class="row">
+    <div class="col-6">
+        <div class="row">
+            <div class="col-6"><input type="text" id="notificationData" /></div>
+            <div class="col-6">
+                <input type="button" id="sendNotification" value="Send Notification" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6"><input type="text" id="username" /></div>
+            <div class="col-6">
+                <input type="button" id="joinAnonymous" value="Join Anonymous" />
+            </div>
+        </div>
+    </div>
+    <div class="col-6">
+        <div class="row">
+            <div class="col-6"><input type="text" id="locationData" /></div>
+            <div class="col-6">
+                <input type="button" id="updateLocation" value="UpdateLocation" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6"><input type="text" id="locationTracker" /></div>
+            <div class="col-6">
+                <input type="button" id="trackLocation" value="TrackLocation" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/signalr/dist/browser/signalr.js"></script>
+<script src="~/js/chat.js"></script>

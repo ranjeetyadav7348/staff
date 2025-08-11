@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: authentication-module
+spec:
+  ports:
+  - name: http
+    port: 5001
+    protocol: TCP
+    targetPort: 5001
+  selector:
+    app: authentication-module
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: authentication-module-np
+spec:
+  ports:
+  - name: http
+    port: 5001
+    protocol: TCP
+    targetPort: 5001
+    nodePort: 31513
+  type: NodePort  
+  selector:
+    app: authentication-module

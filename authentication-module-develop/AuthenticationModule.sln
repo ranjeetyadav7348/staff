@@ -1,0 +1,29 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.31624.102
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AuthenticationModule", "AuthenticationModule.csproj", "{99DD0A2D-29B9-4639-A44E-9C4B9EEDE1BF}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{94506C6A-0005-4755-BC19-00B3E8A6AC2B}"
+	ProjectSection(SolutionItems) = preProject
+		appsettings.docker.json = appsettings.docker.json
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{99DD0A2D-29B9-4639-A44E-9C4B9EEDE1BF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{99DD0A2D-29B9-4639-A44E-9C4B9EEDE1BF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{99DD0A2D-29B9-4639-A44E-9C4B9EEDE1BF}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{99DD0A2D-29B9-4639-A44E-9C4B9EEDE1BF}.Release|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {937D5E10-468F-4D1F-B940-3EEA0F521D43}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    keel.sh/match-tag: 'true'
+    keel.sh/policy: all
+  name: authentication-module
+spec:
+  replicas: 2
+  strategy:
+    type: Recreate  
+  selector:
+    matchLabels:
+      app: authentication-module
+  template:
+    metadata:
+      labels:
+        app: authentication-module
+    spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: app
+                operator: In
+                values:
+                - authentication-module
+            topologyKey: kubernetes.io/hostname    
+      containers:
+      - env:
+        - name: ConnectionString_AuthenticationDb
+          value: "Server=mssql-server-np,1433;Database=AuthenticationDB;User Id=sa;Pwd=P@kistan1"        
+        - name: DispatchSecret
+          value: "adsljhkjhadfh564asdfasdasdf123asa67sdfkjhfk45ajshd"   
+        - name: AuthModuleExternalPort
+          value: "31513"  
+        - name: ChatModuleExternalPort
+          value: "31514"   
+        - name: CallsModuleExternalPort
+          value: "31518"   
+        - name: TaskModuleExternalPort
+          value: "31515"                             
+        image: reg.omno.ai/library/authentication-module:122 
+        imagePullPolicy: IfNotPresent
+        name: authentication-module
+        ports:
+        - containerPort: 5001
+          protocol: TCP
+        resources:
+          limits:
+            cpu: 500m
+            memory: 256Mi
+          requests:
+            cpu: 250m
+            memory: 128Mi  
+        volumeMounts:
+        - mountPath: /src/logs
+          name: logs-storage           
+      volumes:
+        - name: logs-storage
+          hostPath:
+            path: /home/s3tel/Logs
+            type: Directory                       
+      dnsPolicy: ClusterFirst
+      imagePullSecrets:
+      - name: regcred
+      restartPolicy: Always

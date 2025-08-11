@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    keel.sh/match-tag: 'true'
+    keel.sh/policy: all
+  name: location-tracking-module
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: location-tracking-module
+  template:
+    metadata:
+      labels:
+        app: location-tracking-module
+    spec:
+      containers:
+      - env:
+        - name: SAMPLE_VAR
+          value: "sample_val"        
+        image: reg.omno.ai/library/location-tracking-module  
+        imagePullPolicy: Always
+        name: location-tracking-module
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources:
+          limits:
+            cpu: 500m
+            memory: 256Mi
+          requests:
+            cpu: 250m
+            memory: 128Mi         
+      dnsPolicy: ClusterFirst
+      imagePullSecrets:
+      - name: regcred
+      restartPolicy: Always

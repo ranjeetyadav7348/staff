@@ -1,0 +1,12 @@
+# apiVersion: extensions/v1beta1
+# kind: Ingress
+# metadata:
+#   name: gateway-ingress
+# spec:
+#   rules:
+#   - host: gateway.api.omno.ai
+#     http:
+#       paths:
+#       - backend:
+#           serviceName: apigateway-module
+#           servicePort: 5004

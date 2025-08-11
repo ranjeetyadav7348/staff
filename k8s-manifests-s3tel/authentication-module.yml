@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    keel.sh/match-tag: 'true'
+    keel.sh/policy: all
+  name: authentication-module
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: authentication-module
+  template:
+    metadata:
+      labels:
+        app: authentication-module
+    spec:
+      containers:
+      - env:
+        - name: ConnectionString_AuthenticationDb
+          value: "Server=mssql-server-np,1433;Database=AuthenticationDB;User Id=sa;Pwd=P@kistan1"        
+        - name: DispatchSecret
+          value: "adsljhkjhadfh564asdfasdasdf123asa67sdfkjhfk45ajshd"                  
+        image: reg.omno.ai/library/authentication-module:9  
+        imagePullPolicy: IfNotPresent
+        name: authentication-module
+        ports:
+        - containerPort: 5001
+          protocol: TCP
+        resources:
+          limits:
+            cpu: 500m
+            memory: 256Mi
+          requests:
+            cpu: 250m
+            memory: 128Mi         
+      dnsPolicy: ClusterFirst
+      imagePullSecrets:
+      - name: regcred
+      restartPolicy: Always

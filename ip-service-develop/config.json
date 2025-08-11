@@ -1,0 +1,6 @@
+{
+    "__comment": "mongodb://localhost:27017/smartgandola",
+    "connectionString": "mongodb://localhost:27017/findIp",
+     "secret": "bywaqas"
+}
+
